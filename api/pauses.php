@@ -24,10 +24,11 @@ switch ($_SERVER['REQUEST_METHOD']) {
         } catch (PDOException $e) {
             respond(409, ['error' => 'That date is already paused']);
         }
+        $newId = (int)$pdo->lastInsertId();
         // If tomorrow's list was already made, remove the pending row so the driver skips this house
         $pdo->prepare("DELETE FROM deliveries WHERE subscription_id=? AND delivery_date=? AND status='pending'")
             ->execute([$sub['id'], $b['pause_date']]);
-        respond(201, ['id' => (int)$pdo->lastInsertId()]);
+        respond(201, ['id' => $newId]);
 
     case 'DELETE': // ?id=5  (unpause; only future dates)
         require_role('subscriber');
