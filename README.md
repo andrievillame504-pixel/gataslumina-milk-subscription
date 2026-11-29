@@ -2,7 +2,7 @@
 
 *Developer:* Einan Andrie Mamenting (BSIT-3B)
 
-### The problem in my own words
+### The problem 
 A local dairy delivers fresh milk to its subscribers every morning, but the delivery list is still written by hand. When a customer is away, they just text the dairy, and the message can be missed or forgotten. Because of this, the drivers sometimes deliver milk to houses with nobody home. My system will make the daily delivery list automatically so it is always correct.
 
 ### Roles
