@@ -8,11 +8,8 @@ header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
 
 date_default_timezone_set('Asia/Manila');
-
-$pdo = new PDO('mysql:host=localhost;dbname=gataslumina;charset=utf8mb4', 'root', '', [
-    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-]);
+require_once 'db.php';
+$pdo = db();
 
 function respond($code, $data) {
     http_response_code($code);

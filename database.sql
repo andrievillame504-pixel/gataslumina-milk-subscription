@@ -1,7 +1,5 @@
 -- GatasLumina: Fresh Milk Subscription
-DROP DATABASE IF EXISTS gataslumina;
-CREATE DATABASE gataslumina CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-USE gataslumina;
+
 
 CREATE TABLE users (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -46,7 +44,7 @@ CREATE TABLE deliveries (
   FOREIGN KEY (subscription_id) REFERENCES subscriptions(id) ON DELETE CASCADE
 );
 
--- Sample data (every password is: password)
+
 INSERT INTO users (name, email, password_hash, role) VALUES
 ('Dairy Staff', 'staff@gatas.test', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'staff'),
 ('Ana Reyes',   'ana@gatas.test',   '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'subscriber'),
